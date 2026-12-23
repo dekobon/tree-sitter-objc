@@ -189,11 +189,16 @@
 
 (method_parameter declarator: (identifier) @parameter)
 
-(parameter_declaration 
-  declarator: (function_declarator 
-                declarator: (parenthesized_declarator 
-                              (block_pointer_declarator 
-                                declarator: (identifier) @parameter))))
+(parameter_declaration
+  declarator: [
+    (function_declarator
+      declarator: (parenthesized_declarator
+        (block_pointer_declarator declarator: (identifier) @parameter)))
+    (attributed_declarator
+      (function_declarator
+        declarator: (parenthesized_declarator
+          (block_pointer_declarator declarator: (identifier) @parameter))))
+  ])
 
 "..." @parameter.builtin
 
